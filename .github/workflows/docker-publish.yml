@@ -8,7 +8,7 @@ on:
     ## build/rebuild on 1st/15th day of month at 09:40
     ## NOTE: GitHub disables scheduled builds if no repo activity for 60 days;
     ##       to re-enable, edit the cron schedule values.
-    - cron: '40 9 1,15 * *'
+    ## - cron: '40 9 1,15 * *'
   push:
     branches: [ "main" ]
 
@@ -48,26 +48,26 @@ jobs:
           #   image: ghcr.io/${{ github.repository_owner }}/landis-ii-v8-latest
 
           ## v7 — stays on Ubuntu 22.04 permanently (.NET 2.2 / libssl1.1 requirement)
-          - dockercontext: .
-            dockerfile: ./Docker-LANDIS-II-v7-release/Dockerfile
-            image: ghcr.io/${{ github.repository_owner }}/landis-ii-v7-release
-            ubuntu_version: "22.04"
-            is_latest: "true"
-            build_ubuntu_arg: "false"
+          ## - dockercontext: .
+          ##   dockerfile: ./Docker-LANDIS-II-v7-release/Dockerfile
+          ##   image: ghcr.io/${{ github.repository_owner }}/landis-ii-v7-release
+          ##   ubuntu_version: "22.04"
+          ##   is_latest: "true"
+          ##   build_ubuntu_arg: "false"
 
           ## v8-release — Ubuntu 24.04 and 26.04
-          - dockercontext: .
-            dockerfile: ./Docker-LANDIS-II-v8-release/Dockerfile
-            image: ghcr.io/${{ github.repository_owner }}/landis-ii-v8-release
-            ubuntu_version: "24.04"
-            is_latest: "false"
-            build_ubuntu_arg: "true"
-          - dockercontext: .
-            dockerfile: ./Docker-LANDIS-II-v8-release/Dockerfile
-            image: ghcr.io/${{ github.repository_owner }}/landis-ii-v8-release
-            ubuntu_version: "26.04"
-            is_latest: "true"
-            build_ubuntu_arg: "true"
+          ## - dockercontext: .
+          ##   dockerfile: ./Docker-LANDIS-II-v8-release/Dockerfile
+          ##   image: ghcr.io/${{ github.repository_owner }}/landis-ii-v8-release
+          ##   ubuntu_version: "24.04"
+          ##   is_latest: "false"
+          ##   build_ubuntu_arg: "true"
+          ## - dockercontext: .
+          ##   dockerfile: ./Docker-LANDIS-II-v8-release/Dockerfile
+          ##   image: ghcr.io/${{ github.repository_owner }}/landis-ii-v8-release
+          ##   ubuntu_version: "26.04"
+          ##   is_latest: "true"
+          ##   build_ubuntu_arg: "true"
 
           ## v8-UCL2-release — Ubuntu 24.04 and 26.04
           - dockercontext: .
@@ -84,20 +84,20 @@ jobs:
             build_ubuntu_arg: "true"
 
           ## v8-R — rocker/r-ver:4.6.0 is Ubuntu 24.04; revisit when R 4.6.1 ships (~June 2026)
-          - dockercontext: .
-            dockerfile: ./Docker-LANDIS-II-v8-R/Dockerfile
-            image: ghcr.io/${{ github.repository_owner }}/landis-ii-v8-R
-            ubuntu_version: "24.04"
-            is_latest: "true"
-            build_ubuntu_arg: "false"
+          ## - dockercontext: .
+          ##   dockerfile: ./Docker-LANDIS-II-v8-R/Dockerfile
+          ##   image: ghcr.io/${{ github.repository_owner }}/landis-ii-v8-R
+          ##   ubuntu_version: "24.04"
+          ##   is_latest: "true"
+          ##   build_ubuntu_arg: "false"
 
           ## v8-Rstudio — rocker/geospatial:4.6.0 is Ubuntu 24.04; revisit when R 4.6.1 ships (~June 2026)
-          - dockercontext: .
-            dockerfile: ./Docker-LANDIS-II-v8-Rstudio/Dockerfile
-            image: ghcr.io/${{ github.repository_owner }}/landis-ii-v8-Rstudio
-            ubuntu_version: "24.04"
-            is_latest: "true"
-            build_ubuntu_arg: "false"
+          ## - dockercontext: .
+          ##   dockerfile: ./Docker-LANDIS-II-v8-Rstudio/Dockerfile
+          ##   image: ghcr.io/${{ github.repository_owner }}/landis-ii-v8-Rstudio
+          ##   ubuntu_version: "24.04"
+          ##   is_latest: "true"
+          ##   build_ubuntu_arg: "false"
 
     ## Set the permissions granted to the `GITHUB_TOKEN` for the actions in this job
     permissions:
